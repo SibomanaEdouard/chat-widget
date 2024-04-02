@@ -12,8 +12,8 @@
     "node": ">=10"
   },
   "scripts": {
-    "build": "microbundle-crl --format modern,cjs",
-    "start": "microbundle-crl watch --no-compress --format modern,cjs",
+    "build": "node init && microbundle-crl --format modern,cjs",
+    "start": "node init && microbundle-crl watch --no-compress --format modern,cjs",
     "prepare": "run-s build",
     "test": "run-s test:unit test:lint test:build",
     "test:build": "run-s build",
@@ -64,7 +64,9 @@
   ],
   "dependencies": {
     "@papercups-io/browser": "0.0.4-beta.0",
+    "dotenv": "^8.2.0",
     "framer-motion": "^2.0.1",
+    "node-fetch": "^3.3.2",
     "query-string": "^6.13.1",
     "theme-ui": "^0.3.1",
     "tinycolor2": "^1.4.1"
